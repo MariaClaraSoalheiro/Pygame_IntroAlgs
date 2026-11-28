@@ -33,6 +33,9 @@ class GerenciadorSprites:
         # 2. Criar o botão de consultar pistas (ferramenta de investigação na bancada)
         self.botao_consultar_pistas = Botao(100, 380, 490, 40, (46, 139, 87), "Consultar Pistas e Informações", (255, 255, 255))
 
+        #3. Criar o botão de reiniciar a partida quando cehga ao fim de jogo
+        self.botao_reiniciar = Botao(270, 450, 150, 40, (46, 139, 87), "REINICIAR", (255, 255, 255))
+
         # Agrupando os elementos para facilitar a organização visual e loops de renderização
         self.botoes = [
             self.botao_human,
@@ -59,5 +62,7 @@ class GerenciadorSprites:
                 return "INCONCLUSIVE"
             elif self.botao_consultar_pistas.verificar_clique(pos_mouse):
                 return "CONSULTAR_PISTAS"
+            elif self.botao_reiniciar.verificar_clique(pos_mouse):
+                return "REINICIAR"
                 
         return None

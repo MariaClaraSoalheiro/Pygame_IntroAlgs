@@ -23,6 +23,15 @@ def main():
     tela_atual = "menu"
     estado_bancada = None
 
+    # Botão que aparecerá quando a partida terminar
+    botao_reiniciar = pygame.Rect(0, 0, 200, 50)
+    botao_reiniciar.center = (
+    LARGURA_TELA // 2,
+    ALTURA_TELA - 65
+    )
+
+    fonte_reiniciar = pygame.font.SysFont(None, 32)
+
     rodando = True
 
     # Loop principal da aplicacao.

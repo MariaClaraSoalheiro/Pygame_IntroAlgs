@@ -51,8 +51,19 @@ def criar_bancada(largura, altura):
 
 def tratar_evento_bancada(evento, estado):     #macla mexeu aqui
 
-    # Impede novas classificações após o encerramento.
+     # Verifica se a partida já foi encerrada.
     if estado["fim_de_jogo"]:
+
+        # Identifica se algum botão foi clicado.
+        resultado = estado["gerenciador"].tratar_evento_mouse(evento)
+
+        # Verifica se o jogador clicou no botão de reiniciar.
+        if resultado == "REINICIAR":
+
+            # Chama a função que recupera os valores iniciais da partida.
+            reiniciar_bancada(estado)
+
+        # Impede que outros botões sejam processados após o encerramento.
         return
 
     # Identifica o botão clicado pelo jogador.
@@ -94,8 +105,8 @@ def tratar_evento_bancada(evento, estado):     #macla mexeu aqui
 
         # Verifica se o jogador perdeu.
         derrota = verificar_derrota(
-            estado["vidas"],
             estado["acertos"],
+            estado["vidas"],
             casos_analisados
         )
 
@@ -164,13 +175,66 @@ def desenhar_bancada(tela, largura, altura, estado):
 
     estado["gerenciador"].desenhar_elementos(tela)
 
+        # Verifica se a partida foi encerrada.
     if estado["fim_de_jogo"]:
+
+        # Exibe o resultado final da partida.
         desenhar_texto_centralizado(
-            tela, "fim de jogo", fonte,
-            COR_ERRO, (largura // 2, 530)
+            tela,
+            estado["resultado_final"],
+            fonte,
+            COR_ERRO,
+            (largura // 2, 510)
         )
+
+        # Desenha o botão de reiniciar na tela.
+        estado["gerenciador"].botao_reiniciar.desenhar(tela)
+
     else:
+
+        # Exibe mensagens durante a partida, caso existam.
         desenhar_texto_centralizado(
-            tela, estado["mensagem"], fonte_publicacao,
-            COR_TEXTO, (largura // 2, 530)
+            tela,
+            estado["mensagem"],
+            fonte_publicacao,
+            COR_TEXTO,
+            (largura // 2, 530)
         )
+
+def reiniciar_bancada(estado):
+
+    # Volta o índice para o primeiro caso da lista.
+    estado["indice_caso"] = 0
+
+    # Define o primeiro caso como a publicação atual.
+    estado["caso_atual"] = estado["casos"][0]
+
+    # Limpa a imagem que estava sendo exibida anteriormente.
+    estado["imagem"] = None
+
+    # Verifica se o primeiro caso possui uma imagem.
+    if "imagem" in estado["caso_atual"]:
+
+        # Carrega novamente a imagem do primeiro caso.
+        estado["imagem"] = carregar_imagem(
+            estado["caso_atual"]["imagem"],
+            TAMANHO_IMAGEM
+        )
+
+    # Zera a pontuação do jogador.
+    estado["pontuacao"] = 0
+
+    # Zera a quantidade de respostas corretas.
+    estado["acertos"] = 0
+
+    # Recupera a quantidade inicial de vidas.
+    estado["vidas"] = VIDAS_INICIAIS
+
+    # Limpa qualquer mensagem exibida anteriormente.
+    estado["mensagem"] = ""
+
+    # Informa que a partida está ativa novamente.
+    estado["fim_de_jogo"] = False
+
+    # Limpa o resultado da partida anterior.
+    estado["resultado_final"] = ""
