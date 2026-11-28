@@ -51,22 +51,22 @@ def criar_bancada(largura, altura):
 
 def tratar_evento_bancada(evento, estado):     #macla mexeu aqui
 
-     # Verifica se a partida já foi encerrada.
+    # Verifica se a partida já foi encerrada.
     if estado["fim_de_jogo"]:
 
-        # Identifica se algum botão foi clicado.
-        resultado = estado["gerenciador"].tratar_evento_mouse(evento)
+        # Verifica se o jogador clicou com o botão esquerdo do mouse.
+        if evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
 
-        # Verifica se o jogador clicou no botão de reiniciar.
-        if resultado == "REINICIAR":
+            # Verifica se o clique aconteceu dentro do botão de reiniciar.
+            if estado["gerenciador"].botao_reiniciar.verificar_clique(evento.pos):
 
-            # Chama a função que recupera os valores iniciais da partida.
-            reiniciar_bancada(estado)
+                # Reinicia todos os dados da partida.
+                reiniciar_bancada(estado)
 
-        # Impede que outros botões sejam processados após o encerramento.
+        # Impede que os botões de classificação sejam utilizados após o fim.
         return
 
-    # Identifica o botão clicado pelo jogador.
+    # Identifica os outros botões clicados durante a partida.
     resultado = estado["gerenciador"].tratar_evento_mouse(evento)
 
     # Relaciona os botões às classificações dos casos.
@@ -175,7 +175,7 @@ def desenhar_bancada(tela, largura, altura, estado):
 
     estado["gerenciador"].desenhar_elementos(tela)
 
-        # Verifica se a partida foi encerrada.
+    # Verifica se a partida foi encerrada.
     if estado["fim_de_jogo"]:
 
         # Exibe o resultado final da partida.
@@ -192,7 +192,7 @@ def desenhar_bancada(tela, largura, altura, estado):
 
     else:
 
-        # Exibe mensagens durante a partida, caso existam.
+        # Exibe mensagens durante a partida.
         desenhar_texto_centralizado(
             tela,
             estado["mensagem"],
