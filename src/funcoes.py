@@ -348,6 +348,7 @@ def tratar_evento_tutorial(evento, estado):
     # Retorna False porque o tutorial ainda não terminou.
     return False
 
+
 def desenhar_tutorial(tela, estado):
     """Desenha a etapa atual do tutorial na tela."""
 
@@ -395,84 +396,160 @@ def desenhar_tutorial(tela, estado):
         (painel.centerx, painel.top + 54)
     )
 
-    # Verifica se estamos na última etapa.
+    # Verifica se estamos na última etapa do tutorial.
     ultima_etapa = indice == total_quadros - 1
 
-    # A última etapa possui mais texto.
-    # Por isso, usamos uma fonte menor.
-    if ultima_etapa:
-        fonte_texto = pygame.font.Font(None, 27)
-
-    # Define a posição vertical inicial do texto.
-    centro_texto = painel.centery - 26
-
-    # Verifica se a etapa possui uma imagem.
-    if imagem is not None:
-
-        # Ajusta a posição do texto para deixar espaço à imagem.
-        centro_texto = painel.top + painel.height * 2 // 5
-
-        # Calcula a posição central da imagem.
-        centro_imagem = (
-            painel.centerx,
-            painel.top + painel.height * 2 // 3
-        )
-
-        # Desenha a imagem na posição calculada.
-        tela.blit(
-            imagem,
-            imagem.get_rect(center=centro_imagem)
-        )
-
-    # Calcula o espaçamento entre as linhas.
-    espaco_linhas = fonte_texto.get_linesize() + 6
-
-    # Na última etapa, distribui o texto no espaço
-    # disponível entre o número da etapa e o botão.
+    # A última etapa mostra as regras de forma organizada.
     if ultima_etapa:
 
-        # Define o espaço superior disponível.
-        inicio_area = painel.top + 95
+        # Cria fontes para o título e as regras.
+        fonte_titulo = pygame.font.Font(None, 42)
+        fonte_regra = pygame.font.Font(None, 31)
+        fonte_detalhe = pygame.font.Font(None, 26)
 
-        # Define o limite inferior, acima do botão.
-        fim_area = botao.top - 20
+        # Desenha o título da última etapa.
+        desenhar_texto_centralizado(
+            tela,
+            "REGRAS DA INVESTIGAÇÃO",
+            fonte_titulo,
+            COR_TEXTO,
+            (painel.centerx, painel.top + 105)
+        )
 
-        # Calcula a altura ocupada por todas as linhas.
-        altura_texto = len(linhas) * espaco_linhas
+        # Desenha uma linha abaixo do título.
+        pygame.draw.line(
+            tela,
+            (67, 98, 119),
+            (painel.left + 60, painel.top + 145),
+            (painel.right - 60, painel.top + 145),
+            2
+        )
 
-        # Centraliza o conjunto de linhas nessa área.
-        linha_y = (
-            inicio_area + fim_area - altura_texto
-        ) // 2 + espaco_linhas // 2
+        # Define as regras do jogo.
+        # Cada regra possui um título e uma explicação.
+        regras = [
+            (
+                "10 PUBLICAÇÕES",
+                "Analise todos os casos."
+            ),
+            (
+                "3 VIDAS",
+                "Cada erro faz perder uma vida."
+            ),
+            (
+                "INCONCLUSIVO",
+                "Pula o caso sem perder vida ou ganhar acerto."
+            ),
+            (
+                "PARA VENCER",
+                "Termine os 10 casos com 6 acertos e 1 vida."
+            ),
+            (
+                "DERROTA",
+                "Ficar sem vidas encerra a partida."
+            )
+        ]
 
+        # Define o início e o fim da área das regras.
+        inicio_y = painel.top + 195
+        fim_y = botao.top - 65
+
+        # Calcula o espaço entre as regras.
+        espacamento = (
+            (fim_y - inicio_y) / (len(regras) - 1)
+        )
+
+        # Percorre todas as regras.
+        for numero, (titulo, descricao) in enumerate(regras):
+
+            # Calcula a posição vertical da regra.
+            y = int(inicio_y + numero * espacamento)
+
+            # Define a cor padrão dos títulos.
+            cor_titulo = (143, 197, 226)
+
+            # Destaca a condição de vitória em verde.
+            if titulo == "PARA VENCER":
+                cor_titulo = (80, 200, 120)
+
+            # Destaca a condição de derrota em vermelho.
+            elif titulo == "DERROTA":
+                cor_titulo = (220, 80, 80)
+
+            # Desenha o título da regra.
+            desenhar_texto_centralizado(
+                tela,
+                titulo,
+                fonte_regra,
+                cor_titulo,
+                (painel.centerx, y)
+            )
+
+            # Desenha a explicação abaixo do título.
+            desenhar_texto_centralizado(
+                tela,
+                descricao,
+                fonte_detalhe,
+                COR_TEXTO,
+                (painel.centerx, y + 29)
+            )
+
+    # As outras etapas continuam com o visual original.
     else:
 
-        # Nas outras etapas, mantém a posição original.
+        # Define a posição central do texto.
+        centro_texto = painel.centery - 26
+
+        # Verifica se a etapa possui uma imagem.
+        if imagem is not None:
+
+            # Ajusta o texto para deixar espaço à imagem.
+            centro_texto = painel.top + painel.height * 2 // 5
+
+            # Calcula a posição central da imagem.
+            centro_imagem = (
+                painel.centerx,
+                painel.top + painel.height * 2 // 3
+            )
+
+            # Desenha a imagem da etapa.
+            tela.blit(
+                imagem,
+                imagem.get_rect(center=centro_imagem)
+            )
+
+        # Calcula o espaçamento entre as linhas do texto.
+        espaco_linhas = fonte_texto.get_linesize() + 6
+
+        # Calcula a posição da primeira linha.
         linha_y = (
             centro_texto
             - (len(linhas) - 1) * espaco_linhas // 2
         )
 
-    # Percorre todas as linhas da etapa.
-    for linha in linhas:
+        # Percorre todas as linhas da etapa.
+        # IMPORTANTE: este for fica dentro do else,
+        # pois a última etapa usa outro formato.
+        for linha in linhas:
 
-        # Desenha cada linha centralizada.
-        desenhar_texto_centralizado(
-            tela,
-            linha,
-            fonte_texto,
-            COR_TEXTO,
-            (painel.centerx, linha_y)
-        )
+            # Desenha a linha centralizada.
+            desenhar_texto_centralizado(
+                tela,
+                linha,
+                fonte_texto,
+                COR_TEXTO,
+                (painel.centerx, linha_y)
+            )
 
-        # Avança para a próxima linha.
-        linha_y += espaco_linhas
+            # Avança para a próxima linha.
+            linha_y += espaco_linhas
 
-    # Na última etapa, o botão mostra "Começar".
+    # Define o texto do botão.
+    # Na última etapa, mostra "Começar".
     # Nas anteriores, mostra "Avançar".
     rotulo = "Começar" if ultima_etapa else "Avançar"
 
-    # Desenha o botão.
+    # Desenha o botão do tutorial.
     pygame.draw.rect(
         tela,
         COR_BOTAO_JOGAR,
@@ -480,7 +557,7 @@ def desenhar_tutorial(tela, estado):
         border_radius=6
     )
 
-    # Desenha o texto do botão.
+    # Desenha o texto centralizado dentro do botão.
     desenhar_texto_centralizado(
         tela,
         rotulo,
