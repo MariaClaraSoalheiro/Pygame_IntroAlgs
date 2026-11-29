@@ -1,68 +1,54 @@
+
+# Importa a biblioteca Pygame, responsável por
+# identificar os eventos do mouse.
 import pygame
 
-class Botao:
-    """Classe base para criação de botões interativos na bancada."""
-    def __init__(self, x, y, largura, altura, cor, texto, cor_texto):
-        self.rect = pygame.Rect(x, y, largura, altura)
-        self.cor = cor
-        self.texto = texto
-        self.cor_texto = cor_texto
-        self.fonte = pygame.font.Font(None, 24)
-
-    def desenhar(self, tela):
-        # Desenha o retângulo do botão na bancada
-        pygame.draw.rect(tela, self.cor, self.rect, border_radius=6)
-        # Renderiza e centraliza o texto
-        txt_surface = self.fonte.render(self.texto, True, self.cor_texto)
-        txt_rect = txt_surface.get_rect(center=self.rect.center)
-        tela.blit(txt_surface, txt_rect)
-
-    def verificar_clique(self, posicao_mouse):
-        """Retorna True se o mouse clicou em cima do botão."""
-        return self.rect.collidepoint(posicao_mouse)
+# Importa a função que identifica qual área
+# interativa da bancada recebeu um clique.
+from src.funcoes import obter_controle
 
 
 class GerenciadorSprites:
-    """Responsável por criar, organizar e gerenciar os elementos visuais da bancada de trabalho."""
-    def __init__(self, largura_tela, altura_tela):
-        # 1. Criar os três botões de classificação (HUMAN, AI GENERATED, INCONCLUSIVE)
-        self.botao_human = Botao(100, 450, 150, 40, (70, 130, 180), "HUMAN", (255, 255, 255))
-        self.botao_ai = Botao(270, 450, 150, 40, (205, 92, 92), "AI GENERATED", (255, 255, 255))
-        self.botao_inconclusive = Botao(440, 450, 150, 40, (112, 128, 144), "INCONCLUSIVE", (255, 255, 255))
+    """
+    Gerencia os controles interativos da bancada.
 
-        # 2. Criar o botão de consultar pistas (ferramenta de investigação na bancada)
-        self.botao_consultar_pistas = Botao(100, 380, 490, 40, (46, 139, 87), "Consultar Pistas e Informações", (255, 255, 255))
+    A classe identifica os cliques do jogador
+    e informa qual botão foi selecionado.
+    """
 
-        #3. Criar o botão de reiniciar a partida quando cehga ao fim de jogo
-        self.botao_reiniciar = Botao(270, 450, 150, 40, (46, 139, 87), "REINICIAR", (255, 255, 255))
+    def __init__(self, areas_controles):
+        """
+        Inicializa o gerenciador de controles.
 
-        # Agrupando os elementos para facilitar a organização visual e loops de renderização
-        self.botoes = [
-            self.botao_human,
-            self.botao_ai,
-            self.botao_inconclusive,
-            self.botao_consultar_pistas
-        ]
+        Recebe um dicionário contendo as áreas
+        clicáveis dos botões da bancada.
+        """
 
-    def desenhar_elementos(self, tela):
-        """Organiza e desenha todos os botões e elementos visuais na bancada."""
-        for botao in self.botoes:
-            botao.desenhar(tela)
+        # Guarda as posições e os tamanhos das
+        # áreas clicáveis de cada botão.
+        self.areas_controles = areas_controles
 
     def tratar_evento_mouse(self, evento):
-        """Implementa a interação com o mouse, comunicando a escolha com o módulo principal."""
-        if evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
-            pos_mouse = evento.pos
-            
-            if self.botao_human.verificar_clique(pos_mouse):
-                return "HUMAN"
-            elif self.botao_ai.verificar_clique(pos_mouse):
-                return "AI_GENERATED"
-            elif self.botao_inconclusive.verificar_clique(pos_mouse):
-                return "INCONCLUSIVE"
-            elif self.botao_consultar_pistas.verificar_clique(pos_mouse):
-                return "CONSULTAR_PISTAS"
-            elif self.botao_reiniciar.verificar_clique(pos_mouse):
-                return "REINICIAR"
-                
+        """
+        Verifica se o jogador clicou em algum botão.
+
+        Retorna o nome da ação selecionada ou None
+        quando nenhum controle foi acionado.
+        """
+
+        # Verifica se ocorreu um clique do mouse.
+        if evento.type == pygame.MOUSEBUTTONDOWN:
+
+            # Verifica se foi utilizado o botão esquerdo.
+            if evento.button == 1:
+
+                # Identifica qual área da bancada
+                # contém a posição do clique.
+                return obter_controle(
+                    self.areas_controles,
+                    evento.pos
+                )
+
+        # Retorna None quando o evento não corresponde
+        # a um clique em algum controle.
         return None
