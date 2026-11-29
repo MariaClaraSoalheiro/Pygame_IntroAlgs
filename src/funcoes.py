@@ -208,7 +208,6 @@ def quebrar_linhas(texto, fonte, largura_maxima):
     # Retorna a lista com as linhas organizadas.
     return linhas
 
-
 def criar_tutorial(largura, altura):
     """Prepara os elementos da tela de tutorial."""
 
@@ -240,17 +239,42 @@ def criar_tutorial(largura, altura):
     # Cada etapa possui um texto e, opcionalmente, uma imagem.
     conteudo = [
         (
-            "Você é um investigador, seu trabalho é definir se as publicações "
-            "selecionadas são feitas por Inteligência Artificial ou não.",
+            "Você é um investigador. Seu trabalho é identificar "
+            "se as publicações foram feitas por humanos ou por "
+            "Inteligência Artificial.",
             None,
         ),
-        ("Use o botão verde se a publicação for real", "botao_verde.png"),
-        ("Caso a publicação seja feita por IA, aperte o botão vermelho", "botao_vermelho.png"),
-        ("Em caso de dúvida, aperte o botão amarelo", "botao_amarelo.png"),
         (
-            "Você tem acesso a uma pasta, com informações sobre a publicação. "
-            "Analise essas pistas e tire suas conclusões sobre a publicação.",
+            "Use o botão verde se a publicação foi feita por um humano.",
+            "botao_verde.png",
+        ),
+        (
+            "Caso a publicação tenha sido feita por IA, "
+            "aperte o botão vermelho.",
+            "botao_vermelho.png",
+        ),
+        (
+            "Se não souber a resposta, aperte o botão amarelo. "
+            "O caso será pulado sem perder vidas ou ganhar acertos.",
+            "botao_amarelo.png",
+        ),
+        (
+            "Você tem acesso a uma pasta com informações sobre "
+            "a publicação. Analise essas pistas antes de decidir.",
             "pasta.png",
+        ),
+        (
+            # Nova etapa: explica as condições do jogo.
+            "REGRAS DA INVESTIGAÇÃO\n"
+            "Você analisará 10 publicações.\n"
+            "Começa com 3 vidas.\n"
+            "Cada acerto conta como 1 resposta correta.\n"
+            "Cada erro faz perder 1 vida.\n"
+            "Inconclusivo pula o caso sem penalidade.\n"
+            "Para vencer: termine os 10 casos com pelo menos "
+            "6 acertos e 1 vida restante.\n"
+            "Se as vidas acabarem, você perde imediatamente.",
+            None,
         ),
     ]
 
@@ -268,11 +292,25 @@ def criar_tutorial(largura, altura):
 
             # Carrega a imagem mantendo sua proporção.
             imagem = carregar_imagem(
-                f"assets/imagens/{arquivo}", (210, 140), manter_proporcao=True
+                f"assets/imagens/{arquivo}",
+                (210, 140),
+                manter_proporcao=True
             )
 
         # Divide o texto em linhas para caber no painel.
-        linhas = quebrar_linhas(texto, fonte_texto, painel.width - 108)
+        linhas = []
+
+        # Separa os parágrafos quando houver uma quebra de linha.
+        for paragrafo in texto.split("\n"):
+
+            # Divide cada parágrafo em linhas menores.
+            linhas.extend(
+                quebrar_linhas(
+                    paragrafo,
+                    fonte_texto,
+                    painel.width - 108
+                )
+            )
 
         # Guarda o texto organizado e a imagem da etapa.
         quadros.append((linhas, imagem))
@@ -287,7 +325,6 @@ def criar_tutorial(largura, altura):
         "fonte_texto": fonte_texto,
         "fonte_controles": pygame.font.Font(None, 28),
     }
-
 
 def tratar_evento_tutorial(evento, estado):
     """Controla os cliques no botão do tutorial."""
@@ -311,7 +348,6 @@ def tratar_evento_tutorial(evento, estado):
     # Retorna False porque o tutorial ainda não terminou.
     return False
 
-
 def desenhar_tutorial(tela, estado):
     """Desenha a etapa atual do tutorial na tela."""
 
@@ -334,18 +370,38 @@ def desenhar_tutorial(tela, estado):
     tela.blit(estado["fundo"], (0, 0))
 
     # Desenha o painel principal.
-    pygame.draw.rect(tela, COR_FUNDO, painel, border_radius=10)
+    pygame.draw.rect(
+        tela,
+        COR_FUNDO,
+        painel,
+        border_radius=10
+    )
 
     # Desenha a borda do painel.
     pygame.draw.rect(
-        tela, (67, 98, 119), painel, width=2, border_radius=10
+        tela,
+        (67, 98, 119),
+        painel,
+        width=2,
+        border_radius=10
     )
 
     # Mostra o número da etapa atual e o total.
     desenhar_texto_centralizado(
-        tela, f"{indice + 1} de {total_quadros}", fonte_controles,
-        (143, 197, 226), (painel.centerx, painel.top + 54)
+        tela,
+        f"{indice + 1} de {total_quadros}",
+        fonte_controles,
+        (143, 197, 226),
+        (painel.centerx, painel.top + 54)
     )
+
+    # Verifica se estamos na última etapa.
+    ultima_etapa = indice == total_quadros - 1
+
+    # A última etapa possui mais texto.
+    # Por isso, usamos uma fonte menor.
+    if ultima_etapa:
+        fonte_texto = pygame.font.Font(None, 27)
 
     # Define a posição vertical inicial do texto.
     centro_texto = painel.centery - 26
@@ -363,37 +419,75 @@ def desenhar_tutorial(tela, estado):
         )
 
         # Desenha a imagem na posição calculada.
-        tela.blit(imagem, imagem.get_rect(center=centro_imagem))
+        tela.blit(
+            imagem,
+            imagem.get_rect(center=centro_imagem)
+        )
 
-    # Calcula o espaçamento entre as linhas do texto.
+    # Calcula o espaçamento entre as linhas.
     espaco_linhas = fonte_texto.get_linesize() + 6
 
-    # Calcula a posição vertical da primeira linha.
-    linha_y = centro_texto - (len(linhas) - 1) * espaco_linhas // 2
+    # Na última etapa, distribui o texto no espaço
+    # disponível entre o número da etapa e o botão.
+    if ultima_etapa:
 
-    # Percorre as linhas do texto da etapa.
+        # Define o espaço superior disponível.
+        inicio_area = painel.top + 95
+
+        # Define o limite inferior, acima do botão.
+        fim_area = botao.top - 20
+
+        # Calcula a altura ocupada por todas as linhas.
+        altura_texto = len(linhas) * espaco_linhas
+
+        # Centraliza o conjunto de linhas nessa área.
+        linha_y = (
+            inicio_area + fim_area - altura_texto
+        ) // 2 + espaco_linhas // 2
+
+    else:
+
+        # Nas outras etapas, mantém a posição original.
+        linha_y = (
+            centro_texto
+            - (len(linhas) - 1) * espaco_linhas // 2
+        )
+
+    # Percorre todas as linhas da etapa.
     for linha in linhas:
 
         # Desenha cada linha centralizada.
         desenhar_texto_centralizado(
-            tela, linha, fonte_texto, COR_TEXTO, (painel.centerx, linha_y)
+            tela,
+            linha,
+            fonte_texto,
+            COR_TEXTO,
+            (painel.centerx, linha_y)
         )
 
-        # Desce para a posição da próxima linha.
+        # Avança para a próxima linha.
         linha_y += espaco_linhas
 
     # Na última etapa, o botão mostra "Começar".
-    # Nas etapas anteriores, mostra "Avançar".
-    rotulo = "Começar" if indice == total_quadros - 1 else "Avançar"
+    # Nas anteriores, mostra "Avançar".
+    rotulo = "Começar" if ultima_etapa else "Avançar"
 
-    # Desenha o botão do tutorial.
-    pygame.draw.rect(tela, COR_BOTAO_JOGAR, botao, border_radius=6)
-
-    # Desenha o texto centralizado dentro do botão.
-    desenhar_texto_centralizado(
-        tela, rotulo, fonte_controles, COR_TEXTO, botao.center
+    # Desenha o botão.
+    pygame.draw.rect(
+        tela,
+        COR_BOTAO_JOGAR,
+        botao,
+        border_radius=6
     )
 
+    # Desenha o texto do botão.
+    desenhar_texto_centralizado(
+        tela,
+        rotulo,
+        fonte_controles,
+        COR_TEXTO,
+        botao.center
+    )
 
 def desenhar_pistas(tela, area_monitor, caso, fonte):
     """Exibe as informações e pistas do caso atual."""
