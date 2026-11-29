@@ -425,10 +425,11 @@ def desenhar_bancada(tela, largura, altura, estado, interativa=True):
     fonte_status = estado["fonte_status"]
     fonte_resumo = estado["fonte_resumo"]
 
-    # Mostra a pontuação atual no canto superior esquerdo.
+    # Mostra a quantidade de acertos do jogador.
+    # O total de casos da partida é 10.
     desenhar_texto_centralizado(
         tela,
-        f"Pontos: {estado['pontuacao']}",
+        f"Acertos: {estado['acertos']}/10",
         fonte_status,
         COR_TEXTO,
         (100, 22)
@@ -484,60 +485,86 @@ def desenhar_bancada(tela, largura, altura, estado, interativa=True):
         (area_fundo.centerx, area_fundo.bottom - 13)
     )
 
+    
     # Verifica se a partida terminou.
     if estado["fim_de_jogo"]:
 
-        # Cria um painel dentro da área do monitor.
-        painel = area_monitor.inflate(-14, -118)
-
-        # Desenha o fundo do painel de resultado.
-        pygame.draw.rect(
-            tela,
-            COR_FUNDO,
-            painel,
-            border_radius=6
+        # Cria um painel grande no centro da janela.
+        painel = pygame.Rect(
+            largura // 2 - 250,
+            altura // 2 - 180,
+            500,
+            360
         )
 
-        # Mostra VITORIA ou DERROTA.
+        # Desenha o fundo do painel.
+        pygame.draw.rect(
+            tela,
+            (35, 45, 60),
+            painel,
+            border_radius=12
+        )
+
+        # Desenha uma borda ao redor do painel.
+        pygame.draw.rect(
+            tela,
+            COR_TEXTO,
+            painel,
+            width=3,
+            border_radius=12
+        )
+
+        # Escolhe a cor do resultado.
+        if estado["resultado_final"] == "VITORIA":
+            cor_resultado = (80, 200, 120)
+        else:
+            cor_resultado = (220, 80, 80)
+
+        # Mostra VITORIA ou DERROTA em destaque.
         desenhar_texto_centralizado(
             tela,
             estado["resultado_final"],
             fonte,
-            COR_ERRO,
-            (painel.centerx, painel.centery - 80)
+            cor_resultado,
+            (painel.centerx, painel.top + 55)
         )
 
-        # Mostra o nome informado no início da partida.
+        # Mostra o nome do jogador.
         desenhar_texto_centralizado(
             tela,
             f"Jogador: {estado['nome_jogador']}",
             fonte_resumo,
             COR_TEXTO,
-            (painel.centerx, painel.centery - 40)
+            (painel.centerx, painel.top + 115)
         )
 
-        # Mostra a pontuação final.
+        # Mostra a quantidade de acertos.
         desenhar_texto_centralizado(
             tela,
-            f"Pontuacao: {estado['pontuacao']}",
+            f"Acertos: {estado['acertos']}/10",
             fonte_resumo,
             COR_TEXTO,
-            (painel.centerx, painel.centery)
+            (painel.centerx, painel.top + 155)
         )
 
-        # Mostra a quantidade de respostas corretas.
+        # Mostra as vidas restantes.
         desenhar_texto_centralizado(
             tela,
-            f"Acertos: {estado['acertos']}",
+            f"Vidas restantes: {estado['vidas']}",
             fonte_resumo,
             COR_TEXTO,
-            (painel.centerx, painel.centery + 40)
+            (painel.centerx, painel.top + 195)
         )
 
-        # Recupera o retângulo do botão REINICIAR.
+        # Posiciona o botão REINICIAR dentro do painel.
         botao_reiniciar = estado["botao_reiniciar"]
 
-        # Desenha o fundo verde do botão.
+        botao_reiniciar.center = (
+            painel.centerx,
+            painel.top + 285
+        )
+
+        # Desenha o botão.
         pygame.draw.rect(
             tela,
             (46, 139, 87),
@@ -545,7 +572,7 @@ def desenhar_bancada(tela, largura, altura, estado, interativa=True):
             border_radius=8
         )
 
-        # Desenha o texto REINICIAR no centro do botão.
+        # Escreve REINICIAR no botão.
         desenhar_texto_centralizado(
             tela,
             "REINICIAR",
@@ -554,15 +581,13 @@ def desenhar_bancada(tela, largura, altura, estado, interativa=True):
             botao_reiniciar.center
         )
 
-    # Se a partida não terminou, verifica se
-    # o jogador abriu o painel de pistas.
+    # Se a partida não terminou, mostra as pistas
+    # quando o jogador solicitar.
     elif estado["pistas_visiveis"]:
 
-        # Desenha as informações e pistas do caso atual.
         desenhar_pistas(
             tela,
             area_monitor,
             caso_atual,
             fonte_resumo
         )
-
