@@ -20,50 +20,63 @@ def carregar_recorde(caminho_arquivo):
 
 
 def carregar_casos():
-    """Retorna os 10 casos de investigação do jogo."""
+    """Retorna os 10 casos fictícios de investigação do jogo."""
 
     casos = [
+
         # CASO 1 - TRABALHO ACADÊMICO
         {
             "id": 1,
-            "publicacao": "Terminei meu trabalho sobre inteligência artificial após três dias de pesquisa!",
-            "fonte": "Plataforma acadêmica fictícia",
+            "publicacao": (
+                "Depois de três dias pesquisando, finalmente terminei "
+                "meu trabalho sobre os impactos da IA na educação!"
+            ),
+            "fonte": "Rede acadêmica fictícia",
             "autoria": "Estudante universitário",
             "data": "18/11/2026",
             "pista": (
-                "O documento possui várias versões anteriores e referências "
-                "organizadas. Entretanto, não existem registros verificáveis "
-                "de como o texto foi produzido."
+                "O histórico mostra alterações feitas em diferentes dias, "
+                "incluindo correções de argumentos e comentários do professor. "
+                "Há também rascunhos manuscritos com ideias presentes "
+                "na versão final."
             ),
             "classificacao": "HUMANO"
         },
 
-        # CASO 2 - CAMPANHA PUBLICITÁRIA
+        # CASO 2 - PUBLICIDADE DE RESORT
         {
             "id": 2,
-            "publicacao": "Conheça nosso novo resort nas montanhas com piscinas suspensas!",
-            "fonte": "Agência de publicidade fictícia",
-            "autoria": "Equipe de marketing",
+            "publicacao": (
+                "Imagine passar as férias em um resort suspenso "
+                "entre montanhas, com piscinas de borda infinita!"
+            ),
+            "fonte": "Agência de turismo fictícia",
+            "autoria": "Equipe de publicidade",
             "data": "20/11/2026",
             "pista": (
-                "A agência utiliza fotografias reais e projetos digitais. "
-                "O registro de produção deste anúncio indica que a imagem "
-                "foi criada por um sistema generativo."
+                "A imagem apresenta reflexos incompatíveis com a posição "
+                "do sol e detalhes diferentes em estruturas repetidas. "
+                "A agência não possui fotografias do local, apenas "
+                "arquivos digitais utilizados na campanha."
             ),
             "classificacao": "GERADO POR IA"
         },
 
-        # CASO 3 - FOTOGRAFIA DE FESTIVAL
+        # CASO 3 - FESTIVAL CULTURAL
         {
             "id": 3,
-            "publicacao": "Registro de uma apresentação musical no festival cultural da cidade.",
-            "fonte": "Arquivo fotográfico fictício",
+            "publicacao": (
+                "Uma noite inesquecível! Confira alguns registros "
+                "do festival cultural realizado ontem."
+            ),
+            "fonte": "Página cultural fictícia",
             "autoria": "Fotógrafo do evento",
             "data": "21/11/2026",
             "pista": (
-                "A iluminação parece artificial e as cores foram intensificadas. "
-                "O acervo contém o arquivo fotográfico original e outras "
-                "imagens da mesma sequência."
+                "As cores intensas levantaram suspeitas de manipulação. "
+                "Entretanto, o fotógrafo apresentou uma sequência "
+                "de fotos do mesmo momento, com diferentes ângulos, "
+                "além do arquivo original da câmera."
             ),
             "classificacao": "HUMANO"
         },
@@ -71,59 +84,78 @@ def carregar_casos():
         # CASO 4 - NOTÍCIA AUTOMATIZADA
         {
             "id": 4,
-            "publicacao": "Biblioteca comunitária registra aumento de visitantes após reforma.",
+            "publicacao": (
+                "Biblioteca comunitária registra aumento de visitantes "
+                "após reforma e ampliação do espaço de leitura."
+            ),
             "fonte": "Portal de notícias fictício",
             "autoria": "Redação do portal",
             "data": "22/11/2026",
             "pista": (
-                "Os dados foram verificados por um editor humano. "
-                "Entretanto, o histórico editorial registra que "
-                "a primeira versão do texto foi produzida por IA."
+                "A notícia apresenta dados corretos, mas utiliza "
+                "expressões muito semelhantes às de outras matérias "
+                "publicadas pelo portal. O histórico mostra que um "
+                "sistema automatizado preparou o rascunho inicial, "
+                "posteriormente revisado por um editor."
             ),
             "classificacao": "GERADO POR IA"
         },
 
-        # CASO 5 - DISCURSO VIRAL
+        # CASO 5 - DISCURSO ESTUDANTIL
         {
             "id": 5,
-            "publicacao": "Discurso de representante estudantil viraliza nas redes sociais.",
-            "fonte": "Perfil universitário fictício",
-            "autoria": "Não confirmada",
+            "publicacao": (
+                "Precisamos transformar nossa escola em um lugar "
+                "onde todas as vozes sejam ouvidas e respeitadas!"
+            ),
+            "fonte": "Perfil estudantil fictício",
+            "autoria": "Representante estudantil",
             "data": "23/11/2026",
             "pista": (
-                "O texto aparece em diferentes perfis com pequenas alterações. "
-                "Um detector automático apontou possível uso de IA, "
-                "mas não há registro original verificável."
+                "O discurso contém frases genéricas e repetições "
+                "de ideias. No histórico da publicação, há um "
+                "registro de solicitação para gerar um discurso "
+                "motivacional, seguido de pequenas edições."
             ),
             "classificacao": "GERADO POR IA"
         },
 
-        # CASO 6 - ILUSTRAÇÃO DE LIVRO
+        # CASO 6 - ILUSTRAÇÃO DE FANTASIA
         {
             "id": 6,
-            "publicacao": "Divulgando a capa ilustrada do meu primeiro livro de fantasia.",
+            "publicacao": (
+                "Finalmente posso revelar a capa do meu primeiro "
+                "livro de fantasia! Foram meses trabalhando nela."
+            ),
             "fonte": "Portfólio artístico fictício",
             "autoria": "Ilustradora independente",
             "data": "24/11/2026",
             "pista": (
-                "O desenho apresenta características semelhantes às de "
-                "imagens generativas. Porém, o portfólio contém esboços, "
-                "camadas de edição e registros sucessivos do processo manual."
+                "A ilustração apresenta elementos que lembram imagens "
+                "geradas por IA. Porém, o portfólio inclui esboços "
+                "iniciais, estudos de composição e gravações "
+                "do processo de pintura digital."
             ),
             "classificacao": "HUMANO"
         },
 
-        # CASO 7 - AVALIAÇÃO DE PRODUTO
+        # CASO 7 - AVALIAÇÃO DE FONE
         {
             "id": 7,
-            "publicacao": "Comprei esse fone e fiquei impressionado com a qualidade do som!",
+            "publicacao": (
+                "Esse fone superou minhas expectativas! O áudio "
+                "é incrível, a bateria dura muito e o conforto "
+                "é excelente. Recomendo!"
+            ),
             "fonte": "Loja virtual fictícia",
             "autoria": "Cliente verificado",
             "data": "25/11/2026",
             "pista": (
-                "O perfil possui um histórico de compras. Entretanto, "
-                "o registro interno da plataforma informa que esta avaliação "
-                "foi produzida automaticamente por um sistema de IA."
+                "O perfil realmente realizou uma compra. Porém, "
+                "a avaliação foi publicada poucos segundos após "
+                "a entrega e possui uma estrutura quase idêntica "
+                "à de dezenas de comentários sobre produtos diferentes. "
+                "O registro da plataforma indica geração automática."
             ),
             "classificacao": "GERADO POR IA"
         },
@@ -131,14 +163,19 @@ def carregar_casos():
         # CASO 8 - FENÔMENO NATURAL
         {
             "id": 8,
-            "publicacao": "Um fenômeno luminoso raro apareceu sobre as montanhas ontem à noite!",
-            "fonte": "Rede social fictícia",
-            "autoria": "Perfil de fotografia",
+            "publicacao": (
+                "Nunca tinha visto algo assim! O céu ficou iluminado "
+                "por alguns minutos durante a noite nas montanhas."
+            ),
+            "fonte": "Comunidade de fotografia fictícia",
+            "autoria": "Fotógrafo amador",
             "data": "26/11/2026",
             "pista": (
-                "Existem relatos de fenômenos semelhantes na região. "
-                "A imagem foi republicada várias vezes, perdeu seus "
-                "metadados originais e não possui fonte verificável."
+                "A imagem parece surreal, com cores muito intensas. "
+                "Entretanto, outros moradores registraram o mesmo "
+                "fenômeno em horários próximos. O autor apresentou "
+                "o arquivo original e fotografias anteriores "
+                "e posteriores ao acontecimento."
             ),
             "classificacao": "HUMANO"
         },
@@ -146,34 +183,44 @@ def carregar_casos():
         # CASO 9 - CARTA DE APRESENTAÇÃO
         {
             "id": 9,
-            "publicacao": "Gostaria de apresentar minha candidatura para a vaga de estágio.",
+            "publicacao": (
+                "Tenho interesse na vaga de estágio e acredito "
+                "que minhas experiências acadêmicas podem "
+                "contribuir para a equipe."
+            ),
             "fonte": "Plataforma profissional fictícia",
             "autoria": "Candidato identificado",
             "data": "27/11/2026",
             "pista": (
-                "O texto é formal e muito bem estruturado. "
-                "O histórico do documento contém anotações pessoais, "
-                "revisões sucessivas e registros verificáveis "
-                "de escrita realizados pelo candidato."
+                "A carta utiliza linguagem formal e frases comuns "
+                "em textos gerados automaticamente. Porém, "
+                "o histórico contém versões anteriores com "
+                "anotações pessoais, mudanças de estrutura "
+                "e comentários feitos pelo próprio candidato."
             ),
             "classificacao": "HUMANO"
         },
 
-        # CASO 10 - RECEITA AUTOMATIZADA
+        # CASO 10 - RECEITA CULINÁRIA
         {
             "id": 10,
-            "publicacao": "Aprenda a preparar uma sobremesa simples com apenas quatro ingredientes!",
+            "publicacao": (
+                "Sobremesa rápida para o fim de semana: "
+                "uma receita cremosa usando apenas quatro ingredientes!"
+            ),
             "fonte": "Blog culinário fictício",
             "autoria": "Equipe editorial",
             "data": "28/11/2026",
             "pista": (
-                "A receita apresenta ingredientes comuns e instruções "
-                "plausíveis. O histórico editorial registra que o texto "
-                "foi criado por um sistema generativo e publicado "
-                "após revisão humana."
+                "A receita parece possível, mas algumas medidas "
+                "e tempos de preparo são inconsistentes. "
+                "O histórico editorial mostra que o texto "
+                "foi produzido a partir de uma solicitação "
+                "automática e depois recebeu pequenas correções."
             ),
             "classificacao": "GERADO POR IA"
         }
+
     ]
 
     return casos
