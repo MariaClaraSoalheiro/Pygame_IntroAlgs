@@ -291,19 +291,29 @@ def tratar_evento_bancada(evento, estado):
         # Fecha as pistas após o jogador responder.
         estado["pistas_visiveis"] = False
 
-        # Compara a resposta escolhida com
-        # a classificação correta do caso.
-        if resposta == caso_atual["classificacao"]:
+       
+        # Verifica se o jogador decidiu não classificar o caso.
+        if resposta == "INCONCLUSIVO":
 
-            # Acrescenta pontos quando o jogador acerta.
+            # O jogador não ganha pontos.
+            # Não ganha acertos.
+            # Também não perde nenhuma vida.
+            # O código continuará normalmente para o próximo caso.
+            pass
+
+        # Se o jogador escolheu HUMANO ou GERADO POR IA,
+        # verifica se acertou a classificação.
+        elif resposta == caso_atual["classificacao"]:
+
+            # Adiciona 10 pontos pela resposta correta.
             estado["pontuacao"] += PONTOS_POR_ACERTO
 
             # Aumenta a quantidade de acertos.
             estado["acertos"] += 1
 
+        # Se a classificação estiver errada, perde uma vida.
         else:
 
-            # Retira uma vida quando o jogador erra.
             estado["vidas"] -= 1
 
         # Calcula quantos casos já foram analisados.
@@ -326,23 +336,23 @@ def tratar_evento_bancada(evento, estado):
             casos_analisados
         )
 
+        # Se a condição de derrota for verdadeira:
+        if derrota:
+        
+            # Encerra a partida.
+            estado["fim_de_jogo"] = True
+        
+            # Guarda o resultado de derrota.
+            estado["resultado_final"] = "DERROTA"
+
         # Se a condição de vitória for verdadeira:
-        if vitoria:
+        elif vitoria:
 
             # Encerra a partida.
             estado["fim_de_jogo"] = True
 
             # Guarda o resultado de vitória.
             estado["resultado_final"] = "VITORIA"
-
-        # Se a condição de derrota for verdadeira:
-        elif derrota:
-
-            # Encerra a partida.
-            estado["fim_de_jogo"] = True
-
-            # Guarda o resultado de derrota.
-            estado["resultado_final"] = "DERROTA"
 
         # Se o jogador ainda não venceu nem perdeu:
         else:

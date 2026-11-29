@@ -35,7 +35,7 @@ def carregar_casos():
                 "organizadas. Entretanto, não existem registros verificáveis "
                 "de como o texto foi produzido."
             ),
-            "classificacao": "INCONCLUSIVO"
+            "classificacao": "HUMANO"
         },
 
         # CASO 2 - CAMPANHA PUBLICITÁRIA
@@ -95,7 +95,7 @@ def carregar_casos():
                 "Um detector automático apontou possível uso de IA, "
                 "mas não há registro original verificável."
             ),
-            "classificacao": "INCONCLUSIVO"
+            "classificacao": "GERADO POR IA"
         },
 
         # CASO 6 - ILUSTRAÇÃO DE LIVRO
@@ -140,7 +140,7 @@ def carregar_casos():
                 "A imagem foi republicada várias vezes, perdeu seus "
                 "metadados originais e não possui fonte verificável."
             ),
-            "classificacao": "INCONCLUSIVO"
+            "classificacao": "HUMANO"
         },
 
         # CASO 9 - CARTA DE APRESENTAÇÃO
