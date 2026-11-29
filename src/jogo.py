@@ -166,6 +166,14 @@ def criar_bancada(largura, altura):
             None,
             FONTE_RESUMO
         ),
+
+        # Cria o botão de reiniciar, centralizado na tela.
+        "botao_reiniciar": pygame.Rect(
+            largura // 2 - 90,
+            altura // 2 + 90,
+            180,
+            45
+        ),
     }
 
     # Devolve o estado inicial para o jogo.
@@ -226,16 +234,23 @@ def tratar_evento_bancada(evento, estado):
     # Verifica se a partida já terminou.
     if estado["fim_de_jogo"]:
 
-        # Verifica se alguma tecla foi pressionada.
-        if evento.type == pygame.KEYDOWN:
+        # Verifica se o jogador pressionou a tecla R.
+        if evento.type == pygame.KEYDOWN and evento.key == pygame.K_r:
 
-            # Se a tecla pressionada for R,
-            # o jogador poderá começar novamente.
-            if evento.key == pygame.K_r:
+            # Reinicia a partida.
+            reiniciar_bancada(estado)
+
+        # Verifica se o jogador clicou com o botão esquerdo.
+        elif evento.type == pygame.MOUSEBUTTONDOWN and evento.button == 1:
+
+            # Verifica se o clique aconteceu dentro do botão REINICIAR.
+            if estado["botao_reiniciar"].collidepoint(evento.pos):
+
+                # Reinicia a partida.
                 reiniciar_bancada(estado)
 
-        # Impede que outras ações sejam realizadas
-        # enquanto a partida estiver encerrada.
+        # Impede que o jogo continue processando
+        # os botões de classificação após o fim da partida.
         return
 
     # Identifica qual controle foi acionado.
@@ -353,61 +368,54 @@ def tratar_evento_bancada(evento, estado):
 
 
 def desenhar_bancada(tela, largura, altura, estado, interativa=True):
-    """
-    Desenha todos os elementos visuais da bancada.
+    """Desenha a bancada, as pistas e o resultado final da partida."""
 
-    Mostra o cenário, a publicação, as informações
-    da partida, as pistas e a tela de resultado.
-    """
-
-    # Preenche a tela com a cor de fundo.
+    # Preenche a tela com a cor de fundo do jogo.
     tela.fill(COR_FUNDO)
 
-    # Obtém as informações do cenário.
+    # Recupera as informações visuais da bancada.
     cenario = estado["cenario"]
 
-    # Obtém a área onde o fundo será desenhado.
+    # Recupera a posição do fundo da bancada.
     area_fundo = cenario["area_fundo"]
 
-    # Obtém a área do monitor da bancada.
+    # Recupera a área onde aparece a publicação.
     area_monitor = cenario["area_monitor"]
 
-    # Obtém as áreas clicáveis dos controles.
+    # Recupera as áreas clicáveis dos controles.
     areas_controles = cenario["areas_controles"]
 
-    # Seleciona a imagem padrão do cenário.
+    # Seleciona a imagem normal da bancada.
     fundo = cenario["fundo"]
 
-    # Verifica se a interface está interativa,
-    # se a partida continua e se o mouse está ativo.
+    # Verifica se o jogo está ativo e se o mouse
+    # está dentro da janela.
     if (
         interativa
         and not estado["fim_de_jogo"]
         and pygame.mouse.get_focused()
     ):
 
-        # Descobre sobre qual controle o mouse está.
+        # Descobre se o mouse está sobre algum controle.
         controle = obter_controle(
             areas_controles,
             pygame.mouse.get_pos()
         )
 
-        # Se existir uma imagem de destaque para
-        # esse controle, utiliza essa imagem.
-        fundo = cenario["fundos_hover"].get(
-            controle,
-            fundo
-        )
+        # Se existir uma imagem de destaque para esse
+        # controle, ela será utilizada como fundo.
+        fundo = cenario["fundos_hover"].get(controle, fundo)
 
-    # Desenha o cenário da bancada na tela.
+    # Desenha a bancada na tela.
     tela.blit(fundo, area_fundo)
 
-    # Obtém as fontes que serão utilizadas.
+    # Recupera as fontes utilizadas no jogo.
     fonte = estado["fonte"]
     fonte_publicacao = estado["fonte_publicacao"]
     fonte_status = estado["fonte_status"]
+    fonte_resumo = estado["fonte_resumo"]
 
-    # Mostra a pontuação atual do jogador.
+    # Mostra a pontuação atual no canto superior esquerdo.
     desenhar_texto_centralizado(
         tela,
         f"Pontos: {estado['pontuacao']}",
@@ -425,7 +433,7 @@ def desenhar_bancada(tela, largura, altura, estado, interativa=True):
         (largura - 100, 22)
     )
 
-    # Desenha o título da bancada.
+    # Mostra o título da bancada.
     desenhar_texto_centralizado(
         tela,
         "Bancada de Investigação",
@@ -434,31 +442,30 @@ def desenhar_bancada(tela, largura, altura, estado, interativa=True):
         (largura // 2, 22)
     )
 
-    # Obtém a imagem da publicação atual.
+    # Recupera a imagem do caso atual.
     imagem = estado["imagem"]
 
-    # Só tenta desenhar a imagem se ela existir.
+    # Verifica se o caso possui uma imagem.
     if imagem is not None:
 
-        # Centraliza a imagem na área do monitor.
+        # Centraliza a imagem dentro do monitor.
         retangulo_imagem = imagem.get_rect(
             center=area_monitor.center
         )
 
-        # Desenha a imagem no monitor.
+        # Desenha a imagem do caso.
         tela.blit(imagem, retangulo_imagem)
 
-    # Desenha a moldura do monitor por cima da imagem.
+    # Desenha a moldura do monitor sobre a imagem.
     tela.blit(
         cenario["contorno_monitor"],
         area_monitor
     )
 
-    # Obtém as informações do caso atual.
+    # Recupera as informações do caso atual.
     caso_atual = estado["caso_atual"]
 
-    # Desenha o texto da publicação na parte
-    # inferior da bancada.
+    # Mostra o texto da publicação na bancada.
     desenhar_texto_centralizado(
         tela,
         caso_atual["publicacao"],
@@ -481,41 +488,71 @@ def desenhar_bancada(tela, largura, altura, estado, interativa=True):
             border_radius=6
         )
 
-        # Mostra se o jogador venceu ou perdeu.
+        # Mostra VITORIA ou DERROTA.
         desenhar_texto_centralizado(
             tela,
             estado["resultado_final"],
             fonte,
             COR_ERRO,
-            (painel.centerx, painel.centery - 50)
+            (painel.centerx, painel.centery - 80)
         )
 
-        # Mostra quantas respostas foram corretas.
+        # Mostra o nome informado no início da partida.
         desenhar_texto_centralizado(
             tela,
-            f"Acertos: {estado['acertos']}",
-            estado["fonte_resumo"],
+            f"Jogador: {estado['nome_jogador']}",
+            fonte_resumo,
+            COR_TEXTO,
+            (painel.centerx, painel.centery - 40)
+        )
+
+        # Mostra a pontuação final.
+        desenhar_texto_centralizado(
+            tela,
+            f"Pontuacao: {estado['pontuacao']}",
+            fonte_resumo,
             COR_TEXTO,
             (painel.centerx, painel.centery)
         )
 
-        # Informa como iniciar uma nova partida.
+        # Mostra a quantidade de respostas corretas.
         desenhar_texto_centralizado(
             tela,
-            "Pressione R para reiniciar",
-            estado["fonte_resumo"],
+            f"Acertos: {estado['acertos']}",
+            fonte_resumo,
             COR_TEXTO,
-            (painel.centerx, painel.centery + 45)
+            (painel.centerx, painel.centery + 40)
         )
 
-    # Se a partida não terminou e as pistas
-    # estiverem abertas, mostra as informações.
+        # Recupera o retângulo do botão REINICIAR.
+        botao_reiniciar = estado["botao_reiniciar"]
+
+        # Desenha o fundo verde do botão.
+        pygame.draw.rect(
+            tela,
+            (46, 139, 87),
+            botao_reiniciar,
+            border_radius=8
+        )
+
+        # Desenha o texto REINICIAR no centro do botão.
+        desenhar_texto_centralizado(
+            tela,
+            "REINICIAR",
+            fonte_resumo,
+            COR_TEXTO,
+            botao_reiniciar.center
+        )
+
+    # Se a partida não terminou, verifica se
+    # o jogador abriu o painel de pistas.
     elif estado["pistas_visiveis"]:
 
-        # Desenha as pistas do caso atual no monitor.
+        # Desenha as informações e pistas do caso atual.
         desenhar_pistas(
             tela,
             area_monitor,
             caso_atual,
-            estado["fonte_resumo"]
+            fonte_resumo
         )
+
