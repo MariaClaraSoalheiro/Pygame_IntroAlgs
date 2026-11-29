@@ -3,7 +3,7 @@ import pygame
 
 from src.sprites import GerenciadorSprites
 from src.dados import carregar_casos
-from src.funcoes import carregar_imagem, desenhar_texto_centralizado, verificar_vitoria, verificar_derrota
+from src.funcoes import carregar_imagem, desenhar_texto_centralizado,verificar_vitoria, verificar_derrota, desenhar_texto_quebrado
 
 from src.config import (
     COR_FUNDO,
@@ -167,10 +167,14 @@ def desenhar_bancada(tela, largura, altura, estado):
         retangulo_imagem = imagem.get_rect(center=(largura // 2, 220))
         tela.blit(imagem, retangulo_imagem)
 
-    # Exibindo a legenda da publicacao.
-    desenhar_texto_centralizado(
-        tela, estado["caso_atual"]["publicacao"],
-        fonte_publicacao, COR_TEXTO, (largura // 2, 350)
+    # Exibe a publicação com quebra automática de linhas.
+    desenhar_texto_quebrado(
+        tela,
+        estado["caso_atual"]["publicacao"],
+        fonte_publicacao,
+        COR_TEXTO,
+        600,                       # Largura máxima do texto.
+        (largura // 2, 350)        # Posição centralizada.
     )
 
     estado["gerenciador"].desenhar_elementos(tela)
