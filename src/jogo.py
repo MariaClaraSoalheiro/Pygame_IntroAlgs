@@ -1,6 +1,3 @@
-
-# Importa a biblioteca Pygame, responsável pela janela,
-# pelos eventos do teclado e mouse e pelo desenho na tela.
 import pygame
 
 # Importa a classe responsável pelos controles do jogo.
