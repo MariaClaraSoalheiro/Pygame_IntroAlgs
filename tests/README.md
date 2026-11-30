@@ -1,18 +1,44 @@
+
 # Testes
 
-Esta pasta contem testes automatizados do projeto.
+Esta pasta contém os testes automatizados desenvolvidos para verificar o funcionamento da lógica do jogo **AI, Please!**.
 
 ## Arquivos
 
-- `test_logica.py`: valida funcoes puras de logica em `src/funcoes.py`.
+- `test_logica.py`: contém testes para validar funções relacionadas às regras do jogo, incluindo classificação das publicações, registro de escolhas, controle de acertos e vidas, condições de vitória e derrota, carregamento de casos e funções de recorde.
 
 ## Como executar
+
+Para executar os testes, abra o terminal na pasta principal do projeto e utilize:
 
 ```bash
 python -m pytest
 ```
 
-## Boas praticas
+## Objetivo dos testes
 
-- Crie testes para toda regra de pontuacao, vidas e condicoes de fim de jogo.
-- Prefira funcoes pequenas e testaveis no modulo `src/funcoes.py`.
+Os testes foram desenvolvidos para verificar se as funções da lógica do jogo apresentam os resultados esperados.
+
+Entre os aspectos verificados estão:
+
+- Validação das classificações.
+- Verificação das respostas do jogador.
+- Registro das escolhas realizadas.
+- Condições de vitória e derrota.
+- Resumo dos resultados da partida.
+- Carregamento dos casos investigativos.
+- Leitura e gravação de recordes.
+
+## Resultado dos testes
+
+Os testes foram executados utilizando o pytest, com o seguinte resultado:
+
+- **20 testes executados.**
+- **20 testes aprovados.**
+- **Nenhuma falha identificada.**
+
+Resultado apresentado no terminal:
+
+```text
+20 passed in 0.17s
+```

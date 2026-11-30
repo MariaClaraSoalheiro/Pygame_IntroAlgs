@@ -1,24 +1,39 @@
 # Assets
 
-Esta pasta reúne os recursos visuais utilizados no jogo **AI, Please!**. Nesta versão inicial, são utilizadas imagens geradas por inteligência artificial e fotografias reais.
+Esta pasta reúne os recursos visuais utilizados no jogo **AI, Please!**.
+
+As imagens da interface e do ambiente de escritório foram geradas com auxílio de inteligência artificial, tendo como referências visuais os jogos The Binding of Isaac e Blasphemous 2.
 
 ## Organização
 
-- `imagens/`: contém as imagens utilizadas como publicações durante as partidas.
+- `imagens/`: contém os elementos gráficos utilizados na interface e na bancada de investigação.
 
 ## Imagens utilizadas
 
-| Arquivo | Tipo | Descrição |
-|---|---|---|
-| `caso1.png` | Gerada por IA | Gato em uma cena exagerada e humorística. |
-| `caso2.png` | Fotografia real | Fotografia de um gato. |
-| `caso3.png` | Gerada por IA | Castelo com um OVNI abduzindo uma vaca. |
-| `caso4.png` | Fotografia real | Farol iluminado durante a noite. |
+| Arquivo | Descrição |
+|---|---|
+| `botao_amarelo.png` | Botão da opção INCONCLUSIVO. |
+| `botao_verde.png` | Botão da opção HUMANO. |
+| `botao_vermelho.png` | Botão da opção GERADO POR IA. |
+| `computadortransparente.png` | Elemento visual do computador da bancada. |
+| `hud_hover_amarelo.png` | Interface exibida ao passar o mouse sobre a opção INCONCLUSIVE. |
+| `hud_hover_pasta.png` | Interface exibida ao passar o mouse sobre a pasta de investigação. |
+| `hud_hover_verde.png` | Interface exibida ao passar o mouse sobre a opção HUMAN. |
+| `hud_hover_vermelho.png` | Interface exibida ao passar o mouse sobre a opção AI GENERATED. |
+| `hud_normal.png` | Interface principal da bancada de investigação. |
+| `pasta.png` | Pasta utilizada para consultar pistas e informações. |
 
-As imagens geradas por IA foram criadas especificamente para o projeto.
+## Referências visuais
 
-As fotografias reais foram obtidas no Wikimedia Commons e disponibilizadas sob licença CC0 (Creative Commons Zero), que permite sua reutilização sem necessidade de autorização.
+O estilo artístico do jogo teve como inspiração:
+
+- **The Binding of Isaac:** referência para a estética estilizada.
+- **Blasphemous 2:** referência para a ambientação e os detalhes visuais.
+
+Esses jogos foram utilizados como referências estéticas para a criação dos elementos gráficos do projeto.
 
 ## Observações
 
-- As imagens são utilizadas como publicações para investigação durante o jogo.
+- As imagens foram geradas com auxílio de inteligência artificial para o desenvolvimento do jogo.
+- Os recursos gráficos compõem a interface e o ambiente de investigação.
+- O projeto não utiliza fontes personalizadas nem recursos sonoros.

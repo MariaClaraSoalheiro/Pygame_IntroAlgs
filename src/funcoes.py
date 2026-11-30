@@ -706,20 +706,21 @@ def avancar_caso(estado):
     # Atualiza o índice do caso.
     estado["indice_caso"] = proximo_indice
 
-def resumir_partida(estado):
-    """Conta os resultados das escolhas feitas pelo jogador."""
 
-    # Cria um dicionário com os contadores de resultados.
+def resumir_partida(estado):
+    """Conta acertos, erros e casos pulados pelo jogador."""
+
+    # Cria os contadores de cada resultado.
     resumo = {
         "ACERTO": 0,
         "ERRO": 0,
         "INCONCLUSIVO": 0,
     }
 
-    # Recupera as respostas registradas durante a partida.
+    # Recupera as escolhas registradas.
     escolhas = estado["escolhas"]
 
-    # Percorre todos os casos do jogo.
+    # Percorre todos os casos da partida.
     for caso in estado["casos"]:
 
         # Obtém o identificador do caso.
@@ -732,14 +733,27 @@ def resumir_partida(estado):
         # Recupera a resposta escolhida pelo jogador.
         resposta = escolhas[id_caso]
 
-        # Recupera a classificação correta do caso.
+        # Verifica se o jogador pulou o caso.
+        if resposta == "INCONCLUSIVO":
+
+            # Registra o caso como inconclusivo,
+            # sem contabilizar acerto ou erro.
+            resumo["INCONCLUSIVO"] += 1
+
+            # Passa para o próximo caso.
+            continue
+
+        # Recupera a classificação correta.
         classificacao_correta = caso["classificacao"]
 
-        # Avalia a resposta usando a função verificar_resposta.
-        avaliacao = verificar_resposta(resposta, classificacao_correta)
+        # Verifica se a resposta está correta.
+        avaliacao = verificar_resposta(
+            resposta,
+            classificacao_correta
+        )
 
-        # Acrescenta uma unidade ao contador correspondente.
+        # Atualiza o contador correspondente.
         resumo[avaliacao] += 1
 
-    # Retorna o resumo dos resultados da partida.
+    # Retorna o resumo da partida.
     return resumo
