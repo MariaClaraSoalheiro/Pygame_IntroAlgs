@@ -33,12 +33,12 @@ Entre os aspectos verificados estão:
 
 Os testes foram executados utilizando o pytest, com o seguinte resultado:
 
-- **20 testes executados.**
-- **20 testes aprovados.**
+- **19 testes executados.**
+- **19 testes aprovados.**
 - **Nenhuma falha identificada.**
 
 Resultado apresentado no terminal:
 
 ```text
-20 passed in 0.17s
+19 passed in 0.11s
 ```

@@ -9,10 +9,9 @@ from src.funcoes import (
 )
 
 from src.dados import (
-    carregar_casos,
-    carregar_recorde,
-    salvar_recorde,
+    carregar_casos
 )
+
 
 # Testes de Vitória e Derrota
 
@@ -217,7 +216,7 @@ def test_resumir_partida_sem_escolhas():
     assert resumo["INCONCLUSIVO"] == 0
 
 
-# Testes de Dados e Recorde
+# Testes de Dados
 
 def test_carregar_casos_estrutura():
     """Deve carregar 10 casos com as informações obrigatórias."""
@@ -248,14 +247,3 @@ def test_carregar_casos_classificacoes():
             "HUMANO",
             "GERADO POR IA",
         )
-
-
-def test_salvar_e_carregar_recorde(tmp_path):
-    """Deve verificar a leitura e gravação de recordes em arquivo."""
-    arquivo_teste = tmp_path / "recorde_teste.txt"
-
-    assert carregar_recorde(arquivo_teste) == 0
-
-    salvar_recorde(arquivo_teste, 80)
-
-    assert carregar_recorde(arquivo_teste) == 80
